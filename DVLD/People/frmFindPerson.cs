@@ -12,5 +12,10 @@ namespace DVLD
         {
             InitializeComponent();
         }
+
+        private void frmFindPerson_Shown(object sender, EventArgs e)
+        {
+            ctrlPersonCardWithFilter1.FilterFocus();
+        }
     }
 }

@@ -1,7 +1,9 @@
 ﻿using DVLD.GlobalHelpers;
+using DVLD.Users;
 using DVLD_Buisness;
 using System;
 using System.Data;
+using System.Runtime.Remoting.Messaging;
 using System.Windows.Forms;
 
 namespace DVLD.User
@@ -137,11 +139,26 @@ namespace DVLD.User
 
         private void btnAddUser_Click(object sender, EventArgs e)
         {
-            frmAddEditUser frmAddEditUser = new frmAddEditUser();
-            frmAddEditUser.ShowDialog();
+            frmAddEditUser frm = new frmAddEditUser();
+            frm.OnUserSaved += Frm_OnUserSaved;
+            frm.ShowDialog();
+        }
 
-            // Future Imrovement: replaced with delegate.
+        private void Frm_OnUserSaved(int userID)
+        {
             _RefreshUsersList();
+        }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dgvUsers.CurrentRow == null || dgvUsers.CurrentRow.Cells["User ID"].Value == null)
+                return;
+
+            int userID = (int)dgvUsers.CurrentRow.Cells["User ID"].Value;
+
+            frmAddEditUser frm = new frmAddEditUser(userID);
+            frm.OnUserSaved += Frm_OnUserSaved;
+            frm.ShowDialog();
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿using DVLD.Login;
-using DVLD.User;
+﻿using DVLD.User;
 using System;
 using System.Windows.Forms;
 

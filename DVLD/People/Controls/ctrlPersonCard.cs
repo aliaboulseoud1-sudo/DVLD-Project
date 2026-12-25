@@ -51,6 +51,7 @@ namespace DVLD
                 ResetPersonInfo();
                 MessageBox.Show($"No Person with ID = {PersonID} was found.", "Error",
                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
+
                 return;
             }
 
